@@ -56,31 +56,80 @@
             padding: 0 24px;
         }
 
-        /* Barra de Temporada (Natal) */
+        /* Barra de Temporada (Natal) - Banner Compacto & Destacado */
         .seasonal-bar {
-            background: linear-gradient(90deg, #741523 0%, #4a131c 100%);
+            background: linear-gradient(90deg, #5c0f1b 0%, #741523 50%, #4a0d16 100%);
             color: #ffffff;
-            padding: 10px 16px;
+            padding: 12px 20px;
             text-align: center;
-            font-size: 0.88rem;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 14px rgba(74, 13, 22, 0.2);
+        }
+
+        .seasonal-inner {
+            max-width: 1120px;
+            margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 14px;
             flex-wrap: wrap;
-            border-bottom: 1px solid var(--gold);
         }
 
-        .seasonal-bar a {
-            color: #ffeed3;
+        .seasonal-badge {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(223, 190, 118, 0.6);
+            color: #ffe8a3;
+            font-size: 0.74rem;
             font-weight: 700;
-            text-decoration: underline;
-            text-underline-offset: 3px;
-            transition: color 0.2s;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .seasonal-bar a:hover {
+        .seasonal-msg {
+            font-size: 0.92rem;
             color: #ffffff;
+            letter-spacing: 0.1px;
+        }
+
+        .seasonal-msg strong {
+            color: #fff8f0;
+            font-weight: 700;
+        }
+
+        .seasonal-btn {
+            background: linear-gradient(135deg, #f5da78 0%, #d4a733 100%);
+            color: #38070e;
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .seasonal-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 218, 120, 0.45);
+            filter: brightness(1.06);
+            color: #240307;
+        }
+
+        .seasonal-btn svg {
+            transition: transform 0.2s ease;
+        }
+
+        .seasonal-btn:hover svg {
+            transform: translateX(2px);
         }
 
         /* Cabeçalho */
@@ -1182,10 +1231,19 @@
 <body>
 
     <!-- Barra de Temporada (Natal) -->
-    <nav class="seasonal-bar">
-        <span>🎄 Procurando presentes natalinos?</span>
-        <a href="natal-2026/index.html">Acesse nosso Catálogo Especial de Natal 2026 &rarr;</a>
-    </nav>
+    <aside class="seasonal-bar" aria-label="Aviso de Natal 2026">
+        <div class="seasonal-inner">
+            <span class="seasonal-badge">🎄 NATAL 2026</span>
+            <span class="seasonal-msg"><strong>Catálogo Especial de Natal:</strong> Caixas decoradas e presentes artesanais exclusivos.</span>
+            <a href="natal-2026/index.html" class="seasonal-btn">
+                <span>Ver Catálogo</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </div>
+    </aside>
 
     <header>
         <div class="brand-name">Palhinhas da Lara</div>
