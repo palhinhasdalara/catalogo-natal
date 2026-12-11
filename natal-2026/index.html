@@ -1097,7 +1097,7 @@
                             reutilizável decorado com tampa metálica e rótulo delicado de Natal.
                         </p>
                         <button type="button" class="card-flavor-link" onclick="openFlavorsModal()">
-                            ✨ Ver os 13 sabores cremosos
+                            ✨ Ver os <span data-sabores-count="cremosas">13</span> sabores cremosos
                         </button>
                     </div>
                     <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20o%20Pote%20de%20Palha%20Cremosa%20250g%20(R$%2032,00)."
@@ -1238,6 +1238,9 @@
                         <p class="card-desc" style="margin-top: 10px;">
                             Potinhos com 60 g de palha italiana cremosa. Pedidos a partir de 5 unidades.
                         </p>
+                        <button type="button" class="card-flavor-link" onclick="openFlavorsModal()">
+                            ✨ Ver os <span data-sabores-count="cremosas">5</span> sabores cremosos
+                        </button>
                     </div>
                     <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20a%20Palha%20Italiana%20Cremosa%20(R$%2012,00)."
                         target="_blank" class="btn-wa-item">
@@ -1318,55 +1321,24 @@
             </div>
 
             <div class="flavors-modal-body">
-                <!-- Categoria 1: Clássicas -->
-                <div class="flavor-category">
+                <!-- Categoria 1: Clássicas (preenchida automaticamente por ../produtos/sabores.js) -->
+                <div class="flavor-category" id="saboresClassicasSection">
                     <div class="flavor-category-header">
                         <h4>Palhas Clássicas (Tradicionais)</h4>
-                        <span class="flavor-count-badge">15 Sabores</span>
+                        <span class="flavor-count-badge" id="saboresClassicasCount">15 Sabores</span>
                     </div>
                     <p class="flavor-category-desc">Textura clássica macia com pedacinhos crocantes de biscoito.</p>
-                    <div class="flavor-tags">
-                        <span class="flavor-tag">Ameixa</span>
-                        <span class="flavor-tag">Amendoim</span>
-                        <span class="flavor-tag">Banoffee</span>
-                        <span class="flavor-tag">Beijinho</span>
-                        <span class="flavor-tag">Café</span>
-                        <span class="flavor-tag">Chocolate</span>
-                        <span class="flavor-tag">Delícia de Abacaxi</span>
-                        <span class="flavor-tag">Doce de Leite</span>
-                        <span class="flavor-tag">Morango</span>
-                        <span class="flavor-tag">Mousse de Limão</span>
-                        <span class="flavor-tag">Mousse de Maracujá</span>
-                        <span class="flavor-tag">Ninho</span>
-                        <span class="flavor-tag">Oreo</span>
-                        <span class="flavor-tag">Romeu e Julieta</span>
-                        <span class="flavor-tag highlight">Nutella</span>
-                    </div>
+                    <div class="flavor-tags" id="saboresClassicasTags"></div>
                 </div>
 
-                <!-- Categoria 2: Cremosas -->
-                <div class="flavor-category">
+                <!-- Categoria 2: Cremosas (preenchida automaticamente por ../produtos/sabores.js) -->
+                <div class="flavor-category" id="saboresCremosasSection">
                     <div class="flavor-category-header">
                         <h4>Palhas Cremosas (No Pote / De Colher)</h4>
-                        <span class="flavor-count-badge">13 Sabores</span>
+                        <span class="flavor-count-badge" id="saboresCremosasCount">13 Sabores</span>
                     </div>
-                    <p class="flavor-category-desc">Ponto aveludado para comer de colher (todos os sabores clássicos,
-                        exceto Café e Amendoim).</p>
-                    <div class="flavor-tags">
-                        <span class="flavor-tag">Ameixa</span>
-                        <span class="flavor-tag">Banoffee</span>
-                        <span class="flavor-tag">Beijinho</span>
-                        <span class="flavor-tag">Chocolate</span>
-                        <span class="flavor-tag">Delícia de Abacaxi</span>
-                        <span class="flavor-tag">Doce de Leite</span>
-                        <span class="flavor-tag">Morango</span>
-                        <span class="flavor-tag">Mousse de Limão</span>
-                        <span class="flavor-tag">Mousse de Maracujá</span>
-                        <span class="flavor-tag">Ninho</span>
-                        <span class="flavor-tag">Oreo</span>
-                        <span class="flavor-tag">Romeu e Julieta</span>
-                        <span class="flavor-tag highlight">Nutella</span>
-                    </div>
+                    <p class="flavor-category-desc">Ponto aveludado irresistível para comer de colher.</p>
+                    <div class="flavor-tags" id="saboresCremosasTags"></div>
                 </div>
             </div>
 
@@ -1379,6 +1351,9 @@
             </div>
         </div>
     </div>
+
+    <!-- Lista centralizada de sabores -->
+    <script src="../produtos/sabores.js"></script>
 
     <script>
         const modal = document.getElementById('imageModal');

@@ -15,7 +15,7 @@ window.PRODUTOS_CATALOGO.push(
         foto: "imagens/palhas-classicas/palha.jpeg",
         descricao: "Embalada individualmente em celofane transparente. Pedidos a partir de 10 unidades",
         temSabores: true,
-        textoSabores: "✨ Disponível em 15 sabores clássicos",
+        textoSabores: "✨ Disponível em {qtd} sabores clássicos",
         mensagemWhatsapp: "Olá! Gostaria de um orçamento de palhas italiana clássicas na embalagem comercial."
     },
     {
@@ -31,7 +31,7 @@ window.PRODUTOS_CATALOGO.push(
         ],
         descricao: "Palha italiana embalada na fita de cetim. Pedidos a partir de 10 unidades.",
         temSabores: true,
-        textoSabores: "✨ Disponível em 15 sabores clássicos",
+        textoSabores: "✨ Disponível em {qtd} sabores clássicos",
         mensagemWhatsapp: "Olá! Gostaria de um orçamento para palha italiana embalada na fita de cetim."
     },
     {
@@ -48,7 +48,7 @@ window.PRODUTOS_CATALOGO.push(
         ],
         descricao: "Palha italiana embalada no papel crepom mais fita de cetim. Pedidos a partir de 10 unidades.",
         temSabores: true,
-        textoSabores: "✨ Disponível em 15 sabores clássicos",
+        textoSabores: "✨ Disponível em {qtd} sabores clássicos",
         mensagemWhatsapp: "Olá! Gostaria de um orçamento para palha italiana embalada no papel crepom mais fita de cetim."
     },
     {
@@ -65,7 +65,7 @@ window.PRODUTOS_CATALOGO.push(
         ],
         descricao: "Palha italiana embalada no papel crepom mais fita de cetim mais tercinho. Pedidos a partir de 10 unidades.",
         temSabores: true,
-        textoSabores: "✨ Disponível em 15 sabores clássicos",
+        textoSabores: "✨ Disponível em {qtd} sabores clássicos",
         mensagemWhatsapp: "Olá! Gostaria de um orçamento para palha italiana embalada no papel crepom mais fita de cetim mais tercinho."
     },
     {
@@ -82,7 +82,7 @@ window.PRODUTOS_CATALOGO.push(
         ],
         descricao: "Palha italiana com cinta personalizada. Pedidos a partir de 20 unidades.",
         temSabores: true,
-        textoSabores: "✨ Disponível em 15 sabores clássicos",
+        textoSabores: "✨ Disponível em {qtd} sabores clássicos",
         mensagemWhatsapp: "Olá! Gostaria de um orçamento para palha italiana com cinta personalizada."
     },
     {
@@ -94,7 +94,7 @@ window.PRODUTOS_CATALOGO.push(
         foto: "imagens/palhas-classicas/palha-decorada-11.jpeg",
         descricao: "Palha italiana embalada no papel crepom mais fita de juta mais fita de cetim. Pedidos a partir de 10 unidades.",
         temSabores: true,
-        textoSabores: "✨ Disponível em 15 sabores clássicos",
+        textoSabores: "✨ Disponível em {qtd} sabores clássicos",
         mensagemWhatsapp: "Olá! Gostaria de um orçamento para palha italiana rústica."
     }
 );

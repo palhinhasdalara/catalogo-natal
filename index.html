@@ -1266,7 +1266,7 @@
                     <line x1="12" y1="8" x2="12" y2="12" />
                     <line x1="12" y1="16" x2="12.01" y2="16" />
                 </svg>
-                <span>Conheça os <strong>Sabores de Palha Italiana</strong> (15 Clássicos &amp; 13 Cremosos)</span>
+                <span>Conheça os <strong>Sabores de Palha Italiana</strong> (<span data-sabores-count="classicas">15</span> Clássicos &amp; <span data-sabores-count="cremosas">13</span> Cremosos)</span>
             </button>
         </div>
 
@@ -1446,55 +1446,24 @@
             </div>
 
             <div class="flavors-modal-body">
-                <!-- Categoria 1: Clássicas -->
-                <div class="flavor-category">
+                <!-- Categoria 1: Clássicas (preenchida automaticamente por produtos/sabores.js) -->
+                <div class="flavor-category" id="saboresClassicasSection">
                     <div class="flavor-category-header">
                         <h4>Palhas Clássicas (Tradicionais)</h4>
-                        <span class="flavor-count-badge">15 Sabores</span>
+                        <span class="flavor-count-badge" id="saboresClassicasCount">15 Sabores</span>
                     </div>
                     <p class="flavor-category-desc">Textura clássica com pedacinhos crocantes de biscoito.</p>
-                    <div class="flavor-tags">
-                        <span class="flavor-tag">Ameixa</span>
-                        <span class="flavor-tag">Amendoim</span>
-                        <span class="flavor-tag">Banoffee</span>
-                        <span class="flavor-tag">Beijinho</span>
-                        <span class="flavor-tag">Café</span>
-                        <span class="flavor-tag">Chocolate</span>
-                        <span class="flavor-tag">Delícia de Abacaxi</span>
-                        <span class="flavor-tag">Doce de Leite</span>
-                        <span class="flavor-tag">Morango</span>
-                        <span class="flavor-tag">Mousse de Limão</span>
-                        <span class="flavor-tag">Mousse de Maracujá</span>
-                        <span class="flavor-tag">Ninho</span>
-                        <span class="flavor-tag">Oreo</span>
-                        <span class="flavor-tag">Romeu e Julieta</span>
-                        <span class="flavor-tag highlight">Nutella</span>
-                    </div>
+                    <div class="flavor-tags" id="saboresClassicasTags"></div>
                 </div>
 
-                <!-- Categoria 2: Cremosas -->
-                <div class="flavor-category">
+                <!-- Categoria 2: Cremosas (preenchida automaticamente por produtos/sabores.js) -->
+                <div class="flavor-category" id="saboresCremosasSection">
                     <div class="flavor-category-header">
                         <h4>Palhas Cremosas (No Pote / De Colher)</h4>
-                        <span class="flavor-count-badge">13 Sabores</span>
+                        <span class="flavor-count-badge" id="saboresCremosasCount">13 Sabores</span>
                     </div>
-                    <p class="flavor-category-desc">Ponto aveludado para comer de colher (todos os sabores clássicos,
-                        exceto Café e Amendoim).</p>
-                    <div class="flavor-tags">
-                        <span class="flavor-tag">Ameixa</span>
-                        <span class="flavor-tag">Banoffee</span>
-                        <span class="flavor-tag">Beijinho</span>
-                        <span class="flavor-tag">Chocolate</span>
-                        <span class="flavor-tag">Delícia de Abacaxi</span>
-                        <span class="flavor-tag">Doce de Leite</span>
-                        <span class="flavor-tag">Morango</span>
-                        <span class="flavor-tag">Mousse de Limão</span>
-                        <span class="flavor-tag">Mousse de Maracujá</span>
-                        <span class="flavor-tag">Ninho</span>
-                        <span class="flavor-tag">Oreo</span>
-                        <span class="flavor-tag">Romeu e Julieta</span>
-                        <span class="flavor-tag highlight">Nutella</span>
-                    </div>
+                    <p class="flavor-category-desc">Ponto aveludado irresistível para comer de colher.</p>
+                    <div class="flavor-tags" id="saboresCremosasTags"></div>
                 </div>
             </div>
 
@@ -1508,7 +1477,8 @@
         </div>
     </div>
 
-    <!-- Arquivos modulares de produtos por categoria -->
+    <!-- Arquivos modulares de sabores e produtos por categoria -->
+    <script src="produtos/sabores.js"></script>
     <script src="produtos/palhas-classicas.js"></script>
     <script src="produtos/palhas-cremosas.js"></script>
     <script src="produtos/brownies.js"></script>
@@ -1516,10 +1486,13 @@
     <!--<script src="produtos/caixinhas-kits.js"></script>-->
 
     <script>
+        // Contagem dinâmica dos sabores ativos
+        const saboresCounts = window.getSaboresCounts ? window.getSaboresCounts() : { classicas: 15, cremosas: 13 };
+
         // Textos informativos de cada categoria
         const notices = {
-            'palha-classica': '🍬 <strong>Palhas Clássicas:</strong> Produzidas artesanalmente em 15 sabores diferentes para rechear suas lembranças.',
-            'palha-cremosa': '🥄 <strong>Palhas Cremosas:</strong> Textura cremosa para comer de colherzinha. Disponível em 13 sabores irresistíveis.',
+            'palha-classica': `🍬 <strong>Palhas Clássicas:</strong> Produzidas artesanalmente em ${saboresCounts.classicas} ${saboresCounts.classicas === 1 ? 'sabor' : 'sabores diferentes'} para rechear suas lembranças.`,
+            'palha-cremosa': `🥄 <strong>Palhas Cremosas:</strong> Textura cremosa para comer de colherzinha. Disponível em ${saboresCounts.cremosas} ${saboresCounts.cremosas === 1 ? 'sabor irresistível' : 'sabores irresistíveis'}.`,
             'brownie': '🍫 <strong>Brownies de Chocolate:</strong> Chocolatudos, macios por dentro e com casquinha crocante.',
             'bem-casado': '🎀 <strong>Bem Casados Tradicionais:</strong> Receita afetiva tradicional com recheio generoso de doce de leite artesanal.',
             'kits': '🎁 <strong>Caixinhas &amp; Kits:</strong> Caixas presenteáveis refinadas e combinações especiais para padrinhos, convidados e momentos inesquecíveis.'
@@ -1589,9 +1562,18 @@
                     </div>
                 ` : '';
 
+                let textoSabores = item.textoSabores || '✨ Ver opções de sabores';
+                if (textoSabores.includes('{qtd}')) {
+                    const qtd = item.categoria === 'palha-cremosa' ? saboresCounts.cremosas : saboresCounts.classicas;
+                    textoSabores = textoSabores.replace('{qtd}', qtd);
+                    if (qtd === 1) {
+                        textoSabores = textoSabores.replace('sabores clássicos', 'sabor clássico').replace('sabores cremosos', 'sabor cremoso').replace('sabores', 'sabor');
+                    }
+                }
+
                 const flavorsButton = item.temSabores ? `
                     <button type="button" class="card-flavor-link" onclick="openFlavorsModal()">
-                        ${escapeHtml(item.textoSabores || '✨ Ver opções de sabores')}
+                        ${escapeHtml(textoSabores)}
                     </button>
                 ` : '';
 
