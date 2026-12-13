@@ -110,6 +110,98 @@
             letter-spacing: 0.2px;
         }
 
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Atalhos rápidos de navegação entre seções */
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 0 0 34px;
+        }
+
+        .section-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #e2d5c4;
+            color: var(--wine);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(60, 20, 25, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .section-nav-link:hover {
+            background: var(--wine);
+            color: #ffffff;
+            border-color: var(--wine);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(116, 21, 35, 0.16);
+        }
+
+        .section-nav-price {
+            font-size: 0.76rem;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        /* Cabeçalho de Seção do Catálogo */
+        .catalog-section {
+            scroll-margin-top: 24px;
+        }
+
+        .catalog-section + .catalog-section {
+            margin-top: 52px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: clamp(1.45rem, 3vw, 1.85rem);
+            font-weight: 600;
+            color: var(--wine);
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .section-subtitle {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto 14px;
+        }
+
+        .section-divider {
+            width: 56px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 0 auto;
+        }
+
         /* Grade de Produtos */
         .catalog-list {
             display: grid;
@@ -921,7 +1013,138 @@
             </button>
         </div>
 
-        <div class="catalog-list">
+        <!-- Navegação rápida entre seções -->
+        <nav class="section-nav" aria-label="Seções do Catálogo de Natal">
+            <a href="#secao-lembrancinhas" class="section-nav-link">
+                <span>🎁 Lembrancinhas Individuais</span>
+                <span class="section-nav-price">R$ 6,80 a R$ 12</span>
+            </a>
+            <a href="#secao-caixas" class="section-nav-link">
+                <span>🎄 Caixas &amp; Presentes Especiais</span>
+                <span class="section-nav-price">R$ 26 a R$ 45</span>
+            </a>
+        </nav>
+
+        <!-- Seção 1: Lembrancinhas Individuais -->
+        <section id="secao-lembrancinhas" class="catalog-section" aria-labelledby="titulo-lembrancinhas">
+            <div class="section-header">
+                <span class="section-kicker">De R$ 6,80 a R$ 12,00</span>
+                <h2 id="titulo-lembrancinhas" class="section-title">🎁 Lembrancinhas Individuais</h2>
+                <p class="section-subtitle">
+                    Pequenos gestos de carinho e doçura, preparados artesanalmente para encantar neste Natal.
+                </p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="catalog-list">
+
+            <!-- Item 10: Brownie na fita de cetim mais tag Feliz Natal -->
+            <article class="product-card">
+                <div class="img-container" onclick="openModal(this)">
+                    <img src="imagens/brownie-fita-tag.jpg" alt="Brownie na Fita de Cetim + Tag Feliz Natal"
+                        class="product-img">
+                    <div class="zoom-hint">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                            <path d="M11 8v6M8 11h6" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="title-row">
+                            <h2 class="card-title">Brownie na Fita de Cetim + Tag Feliz Natal</h2>
+                            <span class="card-price">R$ 6,80</span>
+                        </div>
+                        <p class="card-desc" style="margin-top: 10px;">
+                            Brownie artesanal de chocolate finalizado com delicada fita de cetim e tag temática de Feliz
+                            Natal. Uma lembrança charmosa e deliciosa para encantar neste fim de ano.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20o%20Brownie%20na%20Fita%20de%20Cetim%20com%20Tag%20Feliz%20Natal%20(R$%206,80)."
+                        target="_blank" class="btn-wa-item">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
+                        </svg>
+                        Pedir pelo WhatsApp
+                    </a>
+                </div>
+            </article>
+
+            <!-- Item 11: Palha italiana clássica na fita de cetim mais tag Feliz Natal -->
+            <article class="product-card">
+                <div class="img-container" onclick="openModal(this)">
+                    <img src="imagens/palha-italiana-fita-tag.jpg"
+                        alt="Palha Italiana Clássica na Fita de Cetim + Tag Feliz Natal" class="product-img">
+                    <div class="zoom-hint">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                            <path d="M11 8v6M8 11h6" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="title-row">
+                            <h2 class="card-title">Palha Italiana Clássica na Fita de Cetim + Tag Feliz Natal</h2>
+                            <span class="card-price">R$ 6,80</span>
+                        </div>
+                        <p class="card-desc" style="margin-top: 10px;">
+                            Palha italiana clássica artesanal finalizada com laço em fita de cetim e tag temática de
+                            Feliz Natal. Perfeita para presentear com carinho e sabor.
+                        </p>
+                        <button type="button" class="card-flavor-link" onclick="openFlavorsModal()">
+                            ✨ Ver os <span data-sabores-count="classicas">5</span> sabores clássicos
+                        </button>
+                    </div>
+                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20a%20Palha%20Italiana%20Cl%C3%A1ssica%20na%20Fita%20de%20Cetim%20com%20Tag%20Feliz%20Natal%20(R$%206,80)."
+                        target="_blank" class="btn-wa-item">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
+                        </svg>
+                        Pedir pelo WhatsApp
+                    </a>
+                </div>
+            </article>
+
+            <!-- Item 13: Bem Casado com Fita e Flores -->
+            <article class="product-card">
+                <div class="img-container" onclick="openModal(this)">
+                    <img src="imagens/bem-casado-fita-flores.jpg" alt="Bem Casado com Fita e Flores"
+                        class="product-img">
+                    <div class="zoom-hint">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                            <path d="M11 8v6M8 11h6" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="title-row">
+                            <h2 class="card-title">Bem Casado com Fita e Flores</h2>
+                            <span class="card-price">R$ 7,00</span>
+                        </div>
+                        <p class="card-desc" style="margin-top: 10px;">
+                            Delicioso bem casado artesanal recheado com doce de leite tradicional, finalizado com
+                            delicada fita de cetim e arranjo de flores. Uma lembrança refinada e encantadora.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20o%20Bem%20Casado%20com%20Fita%20e%20Flores%20de%20Natal%20(R$%207,00)."
+                        target="_blank" class="btn-wa-item">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
+                        </svg>
+                        Pedir pelo WhatsApp
+                    </a>
+                </div>
+            </article>
 
             <!-- Item 1: Brownie na Cinta -->
             <article class="product-card">
@@ -956,6 +1179,58 @@
                     </a>
                 </div>
             </article>
+
+            <!-- Item 9: Palha Italiana Cremosa -->
+            <article class="product-card" data-fotos='["imagens/palha-cremosa.jpeg"]'>
+                <div class="img-container" onclick="openModal(this)">
+                    <img src="imagens/palha-cremosa.jpeg" alt="Palha Italiana Cremosa" class="product-img">
+                    <div class="zoom-hint">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                            <path d="M11 8v6M8 11h6" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <div class="title-row">
+                            <h2 class="card-title">Palha Italiana Cremosa</h2>
+                            <span class="card-price">R$ 12,00</span>
+                        </div>
+                        <p class="card-desc" style="margin-top: 10px;">
+                            Potinhos com 60 g de palha italiana cremosa. Pedidos a partir de 5 unidades.
+                        </p>
+                        <button type="button" class="card-flavor-link" onclick="openFlavorsModal()">
+                            ✨ Ver os <span data-sabores-count="cremosas">5</span> sabores cremosos
+                        </button>
+                    </div>
+                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20a%20Palha%20Italiana%20Cremosa%20(R$%2012,00)."
+                        target="_blank" class="btn-wa-item">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
+                        </svg>
+                        Pedir pelo WhatsApp
+                    </a>
+                </div>
+            </article>
+
+            </div>
+        </section>
+
+        <!-- Seção 2: Caixas & Presentes Especiais -->
+        <section id="secao-caixas" class="catalog-section" aria-labelledby="titulo-caixas">
+            <div class="section-header">
+                <span class="section-kicker">De R$ 26,00 a R$ 45,00</span>
+                <h2 id="titulo-caixas" class="section-title">🎄 Caixas &amp; Presentes Especiais</h2>
+                <p class="section-subtitle">
+                    Embalagens presenteáveis cheias de afeto e sabor para tornar este fim de ano ainda mais inesquecível.
+                </p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="catalog-list">
 
             <!-- Item 2: Caixinha Laço Dourado -->
             <article class="product-card">
@@ -1111,39 +1386,6 @@
                 </div>
             </article>
 
-            <!-- Item 6: Caixinha 4 bombons -->
-            <article class="product-card">
-                <div class="img-container" onclick="openModal(this)">
-                    <img src="imagens/caixinha-4-bombons.jpeg" alt="Caixinha com 4 Bombons" class="product-img">
-                    <div class="zoom-hint">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
-                            <path d="M11 8v6M8 11h6" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="title-row">
-                            <h2 class="card-title">Caixinha com 4 Bombons</h2>
-                            <span class="card-price">R$ 32,00</span>
-                        </div>
-                        <p class="card-desc" style="margin-top: 10px;">
-                            Caixinha com 4 bombons artísticos. Todo o sabor do chocolate nessa lembrança especial de
-                            Natal.
-                        </p>
-                    </div>
-                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20a%20Caixinha%20com%204%20Bombons%20(R$%2032,00)."
-                        target="_blank" class="btn-wa-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
-                        </svg>
-                        Pedir pelo WhatsApp
-                    </a>
-                </div>
-            </article>
             <!-- Item 7: Caixinha com 4 itens -->
             <article class="product-card"
                 data-fotos='["imagens/caixinha-feliz-natal-4-itens.jpeg", "imagens/caixinha-feliz-natal-4-itens-2.jpeg"]'>
@@ -1217,115 +1459,6 @@
                 </div>
             </article>
 
-            <!-- Item 9: Palha Italiana Cremosa -->
-            <article class="product-card" data-fotos='["imagens/palha-cremosa.jpeg"]'>
-                <div class="img-container" onclick="openModal(this)">
-                    <img src="imagens/palha-cremosa.jpeg" alt="Palha Italiana Cremosa" class="product-img">
-                    <div class="zoom-hint">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
-                            <path d="M11 8v6M8 11h6" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="title-row">
-                            <h2 class="card-title">Palha Italiana Cremosa</h2>
-                            <span class="card-price">R$ 12,00</span>
-                        </div>
-                        <p class="card-desc" style="margin-top: 10px;">
-                            Potinhos com 60 g de palha italiana cremosa. Pedidos a partir de 5 unidades.
-                        </p>
-                        <button type="button" class="card-flavor-link" onclick="openFlavorsModal()">
-                            ✨ Ver os <span data-sabores-count="cremosas">5</span> sabores cremosos
-                        </button>
-                    </div>
-                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20a%20Palha%20Italiana%20Cremosa%20(R$%2012,00)."
-                        target="_blank" class="btn-wa-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
-                        </svg>
-                        Pedir pelo WhatsApp
-                    </a>
-                </div>
-            </article>
-
-            <!-- Item 10: Brownie na fita de cetim mais tag Feliz Natal -->
-            <article class="product-card">
-                <div class="img-container" onclick="openModal(this)">
-                    <img src="imagens/brownie-fita-tag.jpg" alt="Brownie na Fita de Cetim + Tag Feliz Natal"
-                        class="product-img">
-                    <div class="zoom-hint">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
-                            <path d="M11 8v6M8 11h6" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="title-row">
-                            <h2 class="card-title">Brownie na Fita de Cetim + Tag Feliz Natal</h2>
-                            <span class="card-price">R$ 6,80</span>
-                        </div>
-                        <p class="card-desc" style="margin-top: 10px;">
-                            Brownie artesanal de chocolate finalizado com delicada fita de cetim e tag temática de Feliz
-                            Natal. Uma lembrança charmosa e deliciosa para encantar neste fim de ano.
-                        </p>
-                    </div>
-                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20o%20Brownie%20na%20Fita%20de%20Cetim%20com%20Tag%20Feliz%20Natal%20(R$%206,80)."
-                        target="_blank" class="btn-wa-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
-                        </svg>
-                        Pedir pelo WhatsApp
-                    </a>
-                </div>
-            </article>
-
-            <!-- Item 11: Palha italiana clássica na fita de cetim mais tag Feliz Natal -->
-            <article class="product-card">
-                <div class="img-container" onclick="openModal(this)">
-                    <img src="imagens/palha-italiana-fita-tag.jpg"
-                        alt="Palha Italiana Clássica na Fita de Cetim + Tag Feliz Natal" class="product-img">
-                    <div class="zoom-hint">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
-                            <path d="M11 8v6M8 11h6" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="title-row">
-                            <h2 class="card-title">Palha Italiana Clássica na Fita de Cetim + Tag Feliz Natal</h2>
-                            <span class="card-price">R$ 6,80</span>
-                        </div>
-                        <p class="card-desc" style="margin-top: 10px;">
-                            Palha italiana clássica artesanal finalizada com laço em fita de cetim e tag temática de
-                            Feliz Natal. Perfeita para presentear com carinho e sabor.
-                        </p>
-                        <button type="button" class="card-flavor-link" onclick="openFlavorsModal()">
-                            ✨ Ver os <span data-sabores-count="classicas">5</span> sabores clássicos
-                        </button>
-                    </div>
-                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20a%20Palha%20Italiana%20Cl%C3%A1ssica%20na%20Fita%20de%20Cetim%20com%20Tag%20Feliz%20Natal%20(R$%206,80)."
-                        target="_blank" class="btn-wa-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
-                        </svg>
-                        Pedir pelo WhatsApp
-                    </a>
-                </div>
-            </article>
-
             <!-- Item 12: Caixinha com 5 Bem Casados Decorados -->
             <article class="product-card">
                 <div class="img-container" onclick="openModal(this)">
@@ -1361,42 +1494,8 @@
                 </div>
             </article>
 
-            <!-- Item 13: Bem Casado com Fita e Flores -->
-            <article class="product-card">
-                <div class="img-container" onclick="openModal(this)">
-                    <img src="imagens/bem-casado-fita-flores.jpg" alt="Bem Casado com Fita e Flores"
-                        class="product-img">
-                    <div class="zoom-hint">
-                        <svg viewBox="0 0 24 24">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
-                            <path d="M11 8v6M8 11h6" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div>
-                        <div class="title-row">
-                            <h2 class="card-title">Bem Casado com Fita e Flores</h2>
-                            <span class="card-price">R$ 7,00</span>
-                        </div>
-                        <p class="card-desc" style="margin-top: 10px;">
-                            Delicioso bem casado artesanal recheado com doce de leite tradicional, finalizado com
-                            delicada fita de cetim e arranjo de flores. Uma lembrança refinada e encantadora.
-                        </p>
-                    </div>
-                    <a href="https://wa.me/5582993941787?text=Ol%C3%A1!%20Gostaria%20de%20encomendar%20o%20Bem%20Casado%20com%20Fita%20e%20Flores%20de%20Natal%20(R$%207,00)."
-                        target="_blank" class="btn-wa-item">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.585 1.961.883 2.802.883h.001c3.18 0 5.766-2.586 5.767-5.766.001-3.18-2.585-5.77-5.77-5.77zm0 10.453c-.768 0-1.522-.206-2.18-.598l-.156-.092-1.619.425.432-1.579-.102-.162c-.432-.688-.66-1.488-.66-2.31 0-2.378 1.935-4.313 4.316-4.313 2.379 0 4.315 1.935 4.315 4.313-.001 2.378-1.936 4.316-4.316 4.316zm7.969-4.687c-.033-.055-.121-.088-.253-.154-.132-.066-.781-.385-.902-.429-.121-.044-.209-.066-.297.066s-.341.429-.418.517-.154.099-.286.033c-.132-.066-.557-.205-1.061-.654-.392-.349-.657-.78-.734-.912s-.008-.204.058-.27c.06-.059.132-.154.198-.231s.088-.132.132-.22c.044-.088.022-.165-.011-.231-.033-.066-.297-.715-.407-.98-.107-.258-.216-.223-.297-.227l-.253-.005c-.088 0-.231.033-.352.165s-.462.451-.462 1.1-.473 1.287.528 1.342c.055.008 1.837 2.806 4.451 3.934.622.269 1.108.429 1.488.55.626.199 1.196.171 1.646.104.502-.075 1.54-.629 1.76-1.236.22-.607.22-1.127.154-1.236z" />
-                        </svg>
-                        Pedir pelo WhatsApp
-                    </a>
-                </div>
-            </article>
-
-        </div>
+            </div>
+        </section>
 
         <section class="order-notes">
             <h4>Encomendas de Fim de Ano</h4>
